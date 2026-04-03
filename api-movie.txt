@@ -1,0 +1,301 @@
+Tài liệu API OPhim
+Chào mừng bạn đến với tài liệu API của OPhim. Đây là hệ thống API RESTful cung cấp dữ liệu phim ảnh phong phú và được cập nhật liên tục.
+
+Base URL:
+
+https://ophim1.com
+Định dạng dữ liệu:
+
+JSON
+Mã hóa:
+
+UTF-8
+Phương thức HTTP:
+
+GET
+Dữ liệu phim
+• Thông tin chi tiết phim
+• Hình ảnh HD từ TMDB
+• Thông tin diễn viên, đạo diễn
+• Từ khóa phim
+Tìm kiếm & Lọc
+• Tìm kiếm theo từ khóa
+• Lọc theo thể loại, quốc gia
+
+Endpoint
+/v1/api/home
+Phương thức
+GET
+Mô tả
+API để lấy danh sách phim hiển thị trên trang chủ, bao gồm phim mới nhất, phim hot, v.v.
+
+
+Endpoint
+/v1/api/danh-sach/[slug]
+Phương thức
+GET
+Mô tả
+API để lấy danh sách phim theo các tiêu chí lọc như thể loại, quốc gia, năm sản xuất, v.v.
+
+
+Lấy danh sách phim theo bộ lọc
+API để lấy danh sách phim theo các tiêu chí lọc như thể loại, quốc gia, năm sản xuất, v.v.
+
+Language
+
+Bash
+
+Node.js
+
+JavaScript
+
+PHP
+
+Python
+
+Go
+
+Java
+
+Ruby
+
+Swift
+curl --request GET \
+  --url https://ophim1.com/v1/api/danh-sach/[slug] \
+  --header 'accept: application/json'
+
+Tổng quan
+
+Tham số
+
+Phản hồi
+
+Ví dụ
+slug
+Bắt buộc
+string[phim-moi | phim-bo | phim-le | tv-shows | hoat-hinh | phim-vietsub | phim-thuyet-minh | phim-long-tien | phim-bo-dang-chieu | phim-bo-hoan-thanh | phim-sap-chieu | subteam | phim-chieu-rap]
+Slug của danh sách phim cụ thể
+
+Ví dụ:
+
+phim-chieu-rap
+page
+Tùy chọn
+number
+Số trang (mặc định: 1)
+
+Ví dụ:
+
+1
+limit
+Tùy chọn
+number
+Số lượng phim trên mỗi trang (mặc định: 24)
+
+Ví dụ:
+
+24
+sort_field
+Tùy chọn
+string[modified.time | year | _id]
+Trường sắp xếp
+
+Ví dụ:
+
+modified.time
+sort_type
+Tùy chọn
+string[desc | asc]
+Kiểu sắp xếp
+
+Ví dụ:
+
+desc
+category
+Tùy chọn
+string
+Lọc theo một hoặc nhiều thể loại
+
+Ví dụ:
+
+hanh-dong,tinh-cam
+country
+Tùy chọn
+string
+Lọc theo một hoặc nhiều quốc gia
+
+Ví dụ:
+
+trung-quoc,han-quoc
+year
+Tùy chọn
+string
+Lọc theo năm sản xuất
+
+Ví dụ:
+
+2026
+
+Endpoint
+/v1/api/tim-kiem?keyword=[keyword]
+Phương thức
+GET
+Mô tả
+API để tìm kiếm phim theo từ khóa
+
+keyword
+Bắt buộc
+string
+Từ khóa tìm kiếm (tối thiểu 2 ký tự)
+
+Ví dụ:
+
+avengers
+page
+Tùy chọn
+number
+Số trang (mặc định: 1)
+
+Ví dụ:
+
+1
+limit
+Tùy chọn
+number
+Số lượng phim trên mỗi trang (mặc định: 24)
+
+Ví dụ:
+
+24
+
+Endpoint
+/v1/api/the-loai
+Phương thức
+GET
+Mô tả
+API để lấy danh sách tất cả các thể loại phim.
+
+Endpoint
+/v1/api/the-loai/[slug]
+Phương thức
+GET
+Mô tả
+API để lấy danh sách phim theo thể loại với các tiêu chí lọc như quốc gia, năm sản xuất, v.v.
+
+slug
+Bắt buộc
+string
+Slug của thể loại phim cụ thể
+
+Ví dụ:
+
+hanh-dong
+page
+Tùy chọn
+number
+Số trang (mặc định: 1)
+
+Ví dụ:
+
+1
+limit
+Tùy chọn
+number
+Số lượng phim trên mỗi trang (mặc định: 24)
+
+Ví dụ:
+
+24
+sort_field
+Tùy chọn
+string[modified.time | year | _id]
+Trường sắp xếp
+
+Ví dụ:
+
+modified.time
+sort_type
+Tùy chọn
+string[desc | asc]
+Kiểu sắp xếp
+
+Ví dụ:
+
+desc
+country
+Tùy chọn
+string
+Lọc theo một hoặc nhiều quốc gia
+
+Ví dụ:
+
+trung-quoc,han-quoc
+year
+Tùy chọn
+string
+Lọc theo năm sản xuất
+
+Ví dụ:
+
+2026
+
+Endpoint
+/v1/api/quoc-gia
+Phương thức
+GET
+Mô tả
+API để lấy danh sách tất cả các quốc gia phim.
+
+
+Endpoint
+/v1/api/quoc-gia/[slug]
+Phương thức
+GET
+Mô tả
+API để lấy danh sách phim theo quốc gia với các tiêu chí lọc như thể loại, năm sản xuất, v.v.
+
+
+Endpoint
+/v1/api/nam-phat-hanh
+Phương thức
+GET
+Mô tả
+API để lấy danh sách tất cả các năm phát hành phim.
+
+
+Endpoint
+/v1/api/nam-phat-hanh/[year]
+Phương thức
+GET
+Mô tả
+API để lấy danh sách phim theo năm phát hành với các tiêu chí lọc như thể loại, quốc gia, v.v.
+
+Endpoint
+/v1/api/phim/[slug]
+Phương thức
+GET
+Mô tả
+API để lấy thông tin chi tiết của một bộ phim theo slug
+
+Endpoint
+/v1/api/phim/[slug]/images
+Phương thức
+GET
+Mô tả
+API để lấy danh sách hình ảnh (poster, backdrop) của phim từ TMDB
+
+Endpoint
+/v1/api/phim/[slug]/peoples
+Phương thức
+GET
+Mô tả
+API để lấy thông tin diễn viên, đạo diễn của phim từ TMDB
+
+
+
+Endpoint
+/v1/api/phim/[slug]/keywords
+Phương thức
+GET
+Mô tả
+API để lấy danh sách từ khóa của phim từ TMD
